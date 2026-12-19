@@ -952,11 +952,12 @@ describe("in a browser", { skip: chrome ? false : "no Chrome on this machine" },
         document.querySelector('.screen-next').classList.contains('show')]`);
     const first = await state();
     assert.equal(first[0], "/assets/screen-home.webp");
-    assert.deepEqual(first[2], ["true", "false", "false", "false"]);
+    assert.deepEqual(first[2], ["true", "false", "false", "false", "false"]);
     for (const [i, file, words] of [
       [1, "screen-library", /^The Library/],
       [2, "screen-hub", /^A game's page/],
-      [3, "screen-settings", /^The Settings screen/],
+      [3, "screen-media", /^Media mode/],
+      [4, "screen-settings", /^The Settings screen/],
       [0, "screen-home", /home screen/],
     ]) {
       await browser.click(`.switcher button:nth-child(${i + 1})`);
@@ -966,7 +967,7 @@ describe("in a browser", { skip: chrome ? false : "no Chrome on this machine" },
       assert.match(alt, words);
       assert.deepEqual(
         pressed,
-        [0, 1, 2, 3].map((n) => String(n === i)),
+        [0, 1, 2, 3, 4].map((n) => String(n === i)),
       );
       assert.equal(layer, false, "the layer hides once the picture has swapped");
     }

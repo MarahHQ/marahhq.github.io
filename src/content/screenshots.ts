@@ -16,6 +16,11 @@ export const screenshots = [
     alt: "A game's page: its cover and logo, its rating and genres, a Play button, how well it runs on this PC, its size and screenshots",
   },
   {
+    label: "Media",
+    src: "/assets/screen-media.webp",
+    alt: "Media mode: a grid of film posters with their size, length and video count, with All, Continue watching, Favorites and Groups above, and search, sort and quality filters",
+  },
+  {
     label: "Settings",
     src: "/assets/screen-settings.webp",
     alt: "The Settings screen on one page: a rail of section icons, the Launcher section with Full screen, Size of everything and Top bar, then Updates",
