@@ -24,7 +24,7 @@ import { vReveal } from "@/directives/reveal";
         >
       </a>
     </div>
-    <ul v-reveal.stagger class="grid flex-1 grid-cols-6 gap-3.5 max-lg:grid-cols-3 max-sm:grid-cols-2">
+    <ul v-reveal.stagger class="grid flex-1 grid-cols-4 gap-3.5 max-lg:grid-cols-3 max-sm:grid-cols-2">
       <li v-for="p in platforms" :key="p.name" class="platform">
         <strong class="text-[18px]">{{ p.name }}</strong>
         <span class="text-caption leading-[1.35] text-muted-foreground">{{ p.with }}</span>

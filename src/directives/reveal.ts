@@ -6,10 +6,22 @@ import type { Directive } from "vue";
 
 const SELECTOR = "[data-reveal], [data-stagger]";
 let observer: IntersectionObserver | null = null;
+// The parts not shown yet. The observer only sees a part in a frame drawn while it is on the
+// screen: a jump (the End key, a link down the page, a slow machine) can pass it between two
+// frames. So after each scroll, one check per frame shows every part the page has reached.
+const waiting = new Set<Element>();
+let frame = 0;
 
 function show(part: Element) {
   part.setAttribute("data-in", "");
   observer?.unobserve(part);
+  waiting.delete(part);
+}
+
+function showReached() {
+  frame = 0;
+  // The same line as the observer's margin: 8% above the bottom of the screen.
+  for (const part of waiting) if (part.getBoundingClientRect().top < innerHeight * 0.92) show(part);
 }
 
 function watcher(): IntersectionObserver | null {
@@ -19,6 +31,7 @@ function watcher(): IntersectionObserver | null {
     // A low threshold: on a phone a part can be taller than the screen.
     { rootMargin: "0px 0px -8% 0px", threshold: 0 },
   );
+  addEventListener("scroll", () => (frame ||= requestAnimationFrame(showReached)), { passive: true });
   // A link or button that gets keyboard focus is shown at once, even at the screen's edge.
   document.addEventListener("focusin", (event) => {
     for (
@@ -40,10 +53,13 @@ export const vReveal: Directive<HTMLElement> = {
   },
   mounted(el) {
     const seen = watcher();
-    if (seen) seen.observe(el);
-    else show(el);
+    if (seen) {
+      waiting.add(el);
+      seen.observe(el);
+    } else show(el);
   },
   unmounted(el) {
     observer?.unobserve(el);
+    waiting.delete(el);
   },
 };

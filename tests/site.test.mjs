@@ -952,11 +952,12 @@ describe("in a browser", { skip: chrome ? false : "no Chrome on this machine" },
         document.querySelector('.screen-next').classList.contains('show')]`);
     const first = await state();
     assert.equal(first[0], "/assets/screen-home.webp");
-    assert.deepEqual(first[2], ["true", "false", "false", "false"]);
+    assert.deepEqual(first[2], ["true", "false", "false", "false", "false"]);
     for (const [i, file, words] of [
       [1, "screen-library", /^The Library/],
       [2, "screen-hub", /^A game's page/],
-      [3, "screen-settings", /^The Settings screen/],
+      [3, "screen-media", /^Media mode/],
+      [4, "screen-settings", /^The Settings screen/],
       [0, "screen-home", /home screen/],
     ]) {
       await browser.click(`.switcher button:nth-child(${i + 1})`);
@@ -966,7 +967,7 @@ describe("in a browser", { skip: chrome ? false : "no Chrome on this machine" },
       assert.match(alt, words);
       assert.deepEqual(
         pressed,
-        [0, 1, 2, 3].map((n) => String(n === i)),
+        [0, 1, 2, 3, 4].map((n) => String(n === i)),
       );
       assert.equal(layer, false, "the layer hides once the picture has swapped");
     }
@@ -1060,6 +1061,19 @@ describe("in a browser, with motion on", { skip: chrome ? false : "no Chrome on 
     await sleep(2500); // The last parts' fade: 0.7 s, after a stagger of up to 0.45 s.
     const hidden = await browser.run(`return [...document.querySelectorAll("[data-reveal], [data-stagger] > *")]
       .filter((e) => e.getClientRects().length && getComputedStyle(e).opacity !== "1") // A part laid out on the page, not one display: none hides (the keys' list on a desktop).
+      .map((e) => e.tagName + "." + (e.getAttribute("class") ?? "").split(" ")[0] + " in #" + e.closest("section")?.id)`);
+    assert.deepEqual(hidden, []);
+  });
+
+  it("shows the parts a jump scrolled past, though they were never on the screen", async () => {
+    // One jump, with no frame between: a slow machine, the End key, or a link to the FAQ.
+    await browser.load(site.url);
+    await browser.run(
+      `scrollTo({ top: document.scrollingElement.scrollHeight, behavior: "instant" }); await new Promise((r) => setTimeout(r, 100))`,
+    );
+    await sleep(2500); // The last parts' fade: 0.7 s, after a stagger of up to 0.45 s.
+    const hidden = await browser.run(`return [...document.querySelectorAll("[data-reveal], [data-stagger] > *")]
+      .filter((e) => e.getClientRects().length && getComputedStyle(e).opacity !== "1")
       .map((e) => e.tagName + "." + (e.getAttribute("class") ?? "").split(" ")[0] + " in #" + e.closest("section")?.id)`);
     assert.deepEqual(hidden, []);
   });
