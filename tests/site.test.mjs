@@ -1069,6 +1069,19 @@ describe("in a browser, with motion on", { skip: chrome ? false : "no Chrome on 
     assert.deepEqual(hidden, []);
   });
 
+  it("shows the parts a jump scrolled past, though they were never on the screen", async () => {
+    // One jump, with no frame between: a slow machine, the End key, or a link to the FAQ.
+    await browser.load(site.url);
+    await browser.run(
+      `scrollTo({ top: document.scrollingElement.scrollHeight, behavior: "instant" }); await new Promise((r) => setTimeout(r, 100))`,
+    );
+    await sleep(2500); // The last parts' fade: 0.7 s, after a stagger of up to 0.45 s.
+    const hidden = await browser.run(`return [...document.querySelectorAll("[data-reveal], [data-stagger] > *")]
+      .filter((e) => e.getClientRects().length && getComputedStyle(e).opacity !== "1")
+      .map((e) => e.tagName + "." + (e.getAttribute("class") ?? "").split(" ")[0] + " in #" + e.closest("section")?.id)`);
+    assert.deepEqual(hidden, []);
+  });
+
   it("slides the menu and an answer open and shut", async () => {
     await browser.load(site.url, { width: 390, ua: ANDROID });
     await browser.click(".menu");
