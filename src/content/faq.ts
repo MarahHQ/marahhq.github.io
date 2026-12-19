@@ -9,8 +9,8 @@ export const questions = [
     a: "No. Marah Launcher runs on Linux, macOS and Windows. Marah OS is for a PC that starts straight into it.",
   },
   {
-    q: "Do Switch and Steam games work on every system?",
-    a: "Not yet. Switch and Steam games work on Linux. PS5, PS4 and PC games work on Linux, macOS and Windows.",
+    q: "Does every console work on every system?",
+    a: "Almost. PS5, PS4, Switch, PC and Steam games work on Linux, macOS and Windows. PS1 and Retro games work on Linux and Windows.",
   },
   {
     q: "Will every PS5, PS4 or Switch game run?",

@@ -1,6 +1,10 @@
 // The four things it is, in the strip under the hero. `icon` names a drawing in FeatureIcon.vue.
 export const features = [
-  { icon: "library", title: "One library", text: "Games from emulators, PC folders and Steam, in one place." },
+  {
+    icon: "library",
+    title: "One library",
+    text: "Games from emulators, PC folders and Steam, in one place. Videos get their own Media mode.",
+  },
   {
     icon: "controller",
     title: "Made for a controller",
