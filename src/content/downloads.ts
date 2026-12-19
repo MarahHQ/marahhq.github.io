@@ -3,7 +3,7 @@ import { links } from "./site";
 // Each file has the same name in every release, so the link always gives the latest.
 export const downloads = [
   { name: "Windows", note: "Installer, x86-64", file: "marah-launcher-windows-x86_64-setup.exe" },
-  { name: "macOS", note: "Apple Silicon and Intel", file: "marah-launcher-macos-universal.dmg" },
+  { name: "macOS", note: "Apple Silicon (M1 or later)", file: "marah-launcher-macos-aarch64.dmg" },
   { name: "Linux", note: "AppImage, x86-64", file: "Marah-Launcher-x86_64.AppImage" },
   { name: "Linux", note: "Archive with install.sh, x86-64", file: "marah-launcher-linux-x86_64.tar.gz" },
 ].map((d) => ({ ...d, href: `${links.launcherDownload}${d.file}` }));
@@ -13,7 +13,7 @@ export const downloads = [
 export function downloadFor(userAgent: string): { label: string; file: string } | null {
   if (/Android|iPhone|iPad/.test(userAgent)) return null;
   if (/Windows/.test(userAgent)) return { label: "Windows", file: "marah-launcher-windows-x86_64-setup.exe" };
-  if (/Mac OS X|Macintosh/.test(userAgent)) return { label: "macOS", file: "marah-launcher-macos-universal.dmg" };
+  if (/Mac OS X|Macintosh/.test(userAgent)) return { label: "macOS", file: "marah-launcher-macos-aarch64.dmg" };
   if (/Linux|X11/.test(userAgent)) return { label: "Linux (AppImage)", file: "Marah-Launcher-x86_64.AppImage" };
   return null;
 }
