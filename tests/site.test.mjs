@@ -243,7 +243,7 @@ describe("in a browser", { skip: chrome ? false : "no Chrome on this machine" },
         landed: Math.round(document.querySelector('#download').getBoundingClientRect().top) }`);
     assert.deepEqual(files.files, [
       "marah-launcher-windows-x86_64-setup.exe",
-      "marah-launcher-macos-universal.dmg",
+      "marah-launcher-macos-aarch64.dmg",
       "Marah-Launcher-x86_64.AppImage",
       "marah-launcher-linux-x86_64.tar.gz",
     ]);
@@ -992,11 +992,7 @@ describe("in a browser", { skip: chrome ? false : "no Chrome on this machine" },
       assert.deepEqual(shown.lines, ["v8.8.8 · 3 Feb 2026"]);
       assert.equal(shown.sizes["Marah-Launcher-x86_64.AppImage"], "123 MB");
       assert.equal(shown.sizes["marah-launcher-windows-x86_64-setup.exe"], "2.5 GB");
-      assert.equal(
-        shown.sizes["marah-launcher-macos-universal.dmg"],
-        "",
-        "no size for a file the release doesn't list",
-      );
+      assert.equal(shown.sizes["marah-launcher-macos-aarch64.dmg"], "", "no size for a file the release doesn't list");
       assert.equal(shown.mine, "Download for Linux (AppImage) · 123 MB");
     } finally {
       await reset();
